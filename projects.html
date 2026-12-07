@@ -1,0 +1,22 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+
+<section class="section">
+  <div class="container">
+    <h1>Projects</h1>
+    <div class="grid">
+      {%- include sorted-projects.html collection='projects' %}
+      {%- for p in project_list %}
+      <div class="grid__item">
+        <a class="tile" href="{{ p.url | relative_url }}">
+          {% include project-thumb.html project=p alt="" %}
+          <span class="tile__title">{{ p.title }}</span>
+        </a>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
