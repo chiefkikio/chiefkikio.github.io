@@ -15,8 +15,20 @@ layout: default
   <div class="container">
     <a class="back-link" href="{{ section_url | relative_url }}">&larr; {{ section_title | default: 'Back' }}</a>
 
+    {%- comment -%}
+      Top-of-page image: hero_image if set, otherwise the thumbnail. `hero: false` turns it off.
+    {%- endcomment -%}
+    {%- assign hero_src = page.hero_image | default: page.thumbnail -%}
+    {%- if hero_src and page.hero != false -%}
+    {%- assign hero_root = page.image_root | default: '/assets/images/projects/' -%}
+    {%- assign hero_dir = hero_root -%}
+    {%- if page.image_dir -%}{%- capture hero_dir %}{{ hero_root }}{{ page.image_dir }}/{% endcapture -%}{%- endif %}
+    <figure class="project-hero"{% if page.hero_position %} style="--hero-pos: {{ page.hero_position }}"{% endif %}>
+      {% include project-img.html src=hero_src alt=page.hero_alt dir=hero_dir %}
+    </figure>
+    {%- endif %}
+
     <header class="project-header">
-      {%- if page.thumbnail %}<p class="project-header__summary">{{ page.thumbnail }}</p>{% endif %}
       <h1>{{ page.title }}</h1>
       {%- if page.summary %}<p class="project-header__summary">{{ page.summary }}</p>{% endif %}
       {%- if page.meta %}
@@ -56,6 +68,7 @@ layout: default
 <script>
   // Left/right arrow keys move between items
   document.addEventListener('keydown', function (e) {
+    if (document.querySelector('dialog[open]')) return;   // photo viewer is open: arrows belong to it
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     var tag = e.target.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'VIDEO') return;
@@ -64,3 +77,5 @@ layout: default
     if (a) window.location.href = a.href;
   });
 </script>
+
+{% include lightbox.html %}

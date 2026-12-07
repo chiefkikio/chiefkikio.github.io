@@ -81,16 +81,16 @@
 </div>
 </section><h2 class="gallery-title">Past sessions</h2>
     <div class="photo-grid">
-        <a class="photo" href="/assets/images/photography/mini-sessions/01.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/mini-sessions/01.svg">
           <img src="/assets/images/photography/mini-sessions/01.svg" alt="Mini Sessions photo 1" loading="lazy">
         </a>
-        <a class="photo" href="/assets/images/photography/mini-sessions/02.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/mini-sessions/02.svg">
           <img src="/assets/images/photography/mini-sessions/02.svg" alt="Mini Sessions photo 2" loading="lazy">
         </a>
-        <a class="photo" href="/assets/images/photography/mini-sessions/03.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/mini-sessions/03.svg">
           <img src="/assets/images/photography/mini-sessions/03.svg" alt="Mini Sessions photo 3" loading="lazy">
         </a>
-        <a class="photo" href="/assets/images/photography/mini-sessions/04.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/mini-sessions/04.svg">
           <img src="/assets/images/photography/mini-sessions/04.svg" alt="Mini Sessions photo 4" loading="lazy">
         </a>
     </div>
@@ -107,8 +107,9 @@
 </dialog>
 
 <script>
+// Any link with the data-lightbox attribute opens in this full-screen viewer; all of them on the page can be flipped through.
 (function () {
-  var links = [].slice.call(document.querySelectorAll('.photo-grid a'));
+  var links = [].slice.call(document.querySelectorAll('a[data-lightbox]'));
   var dlg = document.getElementById('lightbox');
   if (!links.length || !dlg.showModal) return;   // without JS or dialog support, links just open the image
   var img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'), i = 0;
@@ -132,6 +133,7 @@
   });
 })();
 </script>
+
 
   </main>
   <footer class="site-footer">

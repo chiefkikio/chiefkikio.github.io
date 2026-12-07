@@ -69,22 +69,22 @@
 
     
     <div class="photo-grid">
-        <a class="photo" href="/assets/images/photography/portfolio/01-portrait.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/portfolio/01-portrait.svg">
           <img src="/assets/images/photography/portfolio/01-portrait.svg" alt="Portfolio photo 1" loading="lazy">
         </a>
-        <a class="photo" href="/assets/images/photography/portfolio/02-landscape.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/portfolio/02-landscape.svg">
           <img src="/assets/images/photography/portfolio/02-landscape.svg" alt="Portfolio photo 2" loading="lazy">
         </a>
-        <a class="photo" href="/assets/images/photography/portfolio/03-square.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/portfolio/03-square.svg">
           <img src="/assets/images/photography/portfolio/03-square.svg" alt="Portfolio photo 3" loading="lazy">
         </a>
-        <a class="photo" href="/assets/images/photography/portfolio/04-portrait.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/portfolio/04-portrait.svg">
           <img src="/assets/images/photography/portfolio/04-portrait.svg" alt="Portfolio photo 4" loading="lazy">
         </a>
-        <a class="photo" href="/assets/images/photography/portfolio/05-landscape.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/portfolio/05-landscape.svg">
           <img src="/assets/images/photography/portfolio/05-landscape.svg" alt="Portfolio photo 5" loading="lazy">
         </a>
-        <a class="photo" href="/assets/images/photography/portfolio/06-square.svg">
+        <a class="photo" data-lightbox href="/assets/images/photography/portfolio/06-square.svg">
           <img src="/assets/images/photography/portfolio/06-square.svg" alt="Portfolio photo 6" loading="lazy">
         </a>
     </div>
@@ -101,8 +101,9 @@
 </dialog>
 
 <script>
+// Any link with the data-lightbox attribute opens in this full-screen viewer; all of them on the page can be flipped through.
 (function () {
-  var links = [].slice.call(document.querySelectorAll('.photo-grid a'));
+  var links = [].slice.call(document.querySelectorAll('a[data-lightbox]'));
   var dlg = document.getElementById('lightbox');
   if (!links.length || !dlg.showModal) return;   // without JS or dialog support, links just open the image
   var img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'), i = 0;
@@ -126,6 +127,7 @@
   });
 })();
 </script>
+
 
   </main>
   <footer class="site-footer">
