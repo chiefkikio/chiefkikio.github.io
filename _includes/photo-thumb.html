@@ -1,0 +1,8 @@
+{%- comment -%} Param: category. Uses `thumbnail` if set, else the first photo in the category's folder. {%- endcomment -%}
+{%- include photo-files.html category=include.category -%}
+{%- if include.category.thumbnail -%}
+  {%- include project-img.html src=include.category.thumbnail alt="" dir=photo_folder -%}
+{%- else -%}
+  {%- assign first_photo = photo_files | first -%}
+  {%- if first_photo -%}<img src="{{ first_photo.path | relative_url }}" alt="" loading="lazy">{%- else -%}<div class="no-thumb"></div>{%- endif -%}
+{%- endif -%}

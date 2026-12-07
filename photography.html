@@ -1,0 +1,22 @@
+---
+layout: default
+title: Photography
+permalink: /photography/
+---
+
+<section class="section">
+  <div class="container">
+    <h1>Photography</h1>
+    <div class="grid">
+      {%- assign categories = site.photography | sort: 'order' %}
+      {%- for c in categories %}
+      <div class="grid__item">
+        <a class="tile" href="{{ c.url | relative_url }}">
+          {% include photo-thumb.html category=c %}
+          <span class="tile__title">{{ c.title }}</span>
+        </a>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

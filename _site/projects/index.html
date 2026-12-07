@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Lanya Butler</title>
+  <meta name="description" content="Portfolio of Lanya Butler">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/custom.css">
+</head>
+<body>
+  <header class="site-header">
+  <div class="site-header__inner">
+    <a class="site-header__name" href="/">Lanya Butler</a>
+
+    <div class="site-header__right">
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/projects/" aria-current="page"><b>Projects</b></a>
+        <a href="/photography/"><b>Photography</b></a>
+        <a href="/performance/"><b>Performance</b></a>
+        <a href="/about/"><b>About</b></a>
+      </nav>
+
+      <ul class="site-header__socials">
+        <li>
+          <a href="https://www.instagram.com/lanyacircus" aria-label="Instagram" title="Instagram"
+             target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16ZM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88Z"/></svg>
+
+          </a>
+        </li>
+      </ul>
+
+      <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle light/dark mode">
+        <span class="theme-toggle__moon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+</span>
+        <span class="theme-toggle__sun"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="currentColor"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1ZM2 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm17 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1ZM4.93 4.93a1 1 0 0 1 1.41 0l1.42 1.42a1 1 0 0 1-1.42 1.41L4.93 6.34a1 1 0 0 1 0-1.41Zm12.73 12.73a1 1 0 0 1 1.41 0l1.42 1.41a1 1 0 0 1-1.42 1.42l-1.41-1.42a1 1 0 0 1 0-1.41ZM4.93 19.07a1 1 0 0 1 0-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41a1 1 0 0 1-1.41 0Zm12.73-12.73a1 1 0 0 1 0-1.41l1.41-1.42a1 1 0 1 1 1.42 1.42l-1.42 1.41a1 1 0 0 1-1.41 0Z"/></svg>
+</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+  <main>
+    <section class="section">
+  <div class="container">
+    <h1>Projects</h1>
+    <div class="grid">
+      <div class="grid__item">
+        <a class="tile" href="/projects/couchishome/">
+          <img src="/assets/images/projects/couch.png" alt="" loading="lazy">
+
+          <span class="tile__title">Couch is Home</span>
+        </a>
+      </div>
+      <div class="grid__item">
+        <a class="tile" href="/projects/cotd-2026/">
+          <img src="/assets/images/projects/cotd-2026-title.png" alt="" loading="lazy">
+
+          <span class="tile__title">Cirque of the Dead 2026</span>
+        </a>
+      </div>
+      <div class="grid__item">
+        <a class="tile" href="/projects/project-one/">
+          <img src="/assets/images/projects/project-3.svg" alt="" loading="lazy">
+
+          <span class="tile__title">Cirque of the Dead</span>
+        </a>
+      </div>
+      <div class="grid__item">
+        <a class="tile" href="/projects/cotd-2025/">
+          <img src="/assets/images/projects/cotd-2025-title.png" alt="" loading="lazy">
+
+          <span class="tile__title">Cirque of the Dead 2025</span>
+        </a>
+      </div>
+      <div class="grid__item">
+        <a class="tile" href="/projects/project-two/">
+          <img src="/assets/images/projects/project-2.svg" alt="" loading="lazy">
+
+          <span class="tile__title">Project Two</span>
+        </a>
+      </div>
+      <div class="grid__item">
+        <a class="tile" href="/projects/project-three/">
+          <img src="/assets/images/projects/project-3.svg" alt="" loading="lazy">
+
+          <span class="tile__title">Project Three</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+    <p>&copy; 2026 Lanya Butler</p>
+  </footer>
+  <script>
+    document.getElementById('theme-toggle').addEventListener('click', function () {
+      var root = document.documentElement;
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

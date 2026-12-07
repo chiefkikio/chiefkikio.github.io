@@ -1,0 +1,59 @@
+{%- comment -%} Renders page.blocks (see PROJECT_TEMPLATE.md for every block type). {%- endcomment -%}
+{%- assign img_root = page.image_root | default: '/assets/images/projects/' -%}
+{%- assign img_dir = img_root -%}
+{%- if page.image_dir -%}{%- capture img_dir %}{{ img_root }}{{ page.image_dir }}/{% endcapture -%}
+{%- elsif page.collection == 'photography' -%}{%- capture img_dir %}{{ img_root }}{{ page.slug }}/{% endcapture -%}{%- endif -%}
+{%- for b in page.blocks -%}
+{%- case b.type -%}
+
+{%- when 'text' %}
+<section class="block block--text{% if b.columns == 2 %} block--cols{% endif %}">
+  {%- if b.heading %}<h2>{{ b.heading }}</h2>{% endif %}
+  <div class="prose">{{ b.body | markdownify }}</div>
+</section>
+
+{%- when 'image' %}
+<figure class="block block--image block--{{ b.width | default: 'wide' }}">
+  {% include project-img.html src=b.src alt=b.alt dir=img_dir %}
+  {%- if b.caption %}<figcaption>{{ b.caption }}</figcaption>{% endif %}
+</figure>
+
+{%- when 'image-text' %}
+<section class="block block--image-text{% if b.side == 'right' %} is-right{% endif %}">
+  <figure>
+    {% include project-img.html src=b.src alt=b.alt dir=img_dir %}
+    {%- if b.caption %}<figcaption>{{ b.caption }}</figcaption>{% endif %}
+  </figure>
+  <div class="prose">
+    {%- if b.heading %}<h2>{{ b.heading }}</h2>{% endif %}
+    {{ b.body | markdownify }}
+  </div>
+</section>
+
+{%- when 'gallery' %}
+<section class="block block--gallery" style="--cols: {{ b.columns | default: 3 }}">
+  {%- for img in b.images %}
+  <figure>
+    {% include project-img.html src=img.src alt=img.alt dir=img_dir %}
+    {%- if img.caption %}<figcaption>{{ img.caption }}</figcaption>{% endif %}
+  </figure>
+  {%- endfor %}
+</section>
+
+{%- when 'video' %}
+<figure class="block block--video block--{{ b.width | default: 'wide' }}">
+  {%- if b.embed %}
+  <div class="video-frame">
+    <iframe src="{{ b.embed }}" title="{{ b.title | default: 'Video' }}" loading="lazy" allowfullscreen
+            allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"></iframe>
+  </div>
+  {%- elsif b.file %}
+  {%- capture video_url %}{% include media-url.html src=b.file dir='/assets/videos/' %}{% endcapture %}
+  {%- if b.poster %}{% capture poster_url %}{% include media-url.html src=b.poster dir=img_dir %}{% endcapture %}{% endif %}
+  <video controls preload="metadata" src="{{ video_url | strip }}"{% if b.poster %} poster="{{ poster_url | strip }}"{% endif %}></video>
+  {%- endif %}
+  {%- if b.caption %}<figcaption>{{ b.caption }}</figcaption>{% endif %}
+</figure>
+
+{%- endcase -%}
+{%- endfor -%}

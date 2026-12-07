@@ -1,0 +1,12 @@
+{%- comment -%} Params: project, alt. Uses `thumbnail`, or falls back to the first image in `blocks`. {%- endcomment -%}
+{%- assign thumb_root = include.project.image_root | default: '/assets/images/projects/' -%}
+{%- assign thumb_dir = thumb_root -%}
+{%- if include.project.image_dir -%}{%- capture thumb_dir %}{{ thumb_root }}{{ include.project.image_dir }}/{% endcapture -%}{%- endif -%}
+{%- assign thumb = include.project.thumbnail -%}
+{%- for b in include.project.blocks -%}
+  {%- unless thumb -%}
+    {%- if b.src -%}{%- assign thumb = b.src -%}
+    {%- elsif b.images -%}{%- assign thumb = b.images[0].src -%}{%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- if thumb -%}{% include project-img.html src=thumb alt=include.alt dir=thumb_dir %}{%- else -%}<div class="no-thumb"></div>{%- endif -%}

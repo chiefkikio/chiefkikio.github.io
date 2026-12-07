@@ -1,0 +1,95 @@
+---
+layout: default
+---
+{%- include photo-files.html category=page -%}
+{%- assign categories = site.photography | sort: 'order' -%}
+
+<article class="section project">
+  <div class="container">
+    <a class="back-link" href="{{ '/photography/' | relative_url }}">&larr; Photography</a>
+
+    {%- if categories.size > 1 %}
+    <ul class="subnav" aria-label="Photography categories">
+      {%- for c in categories %}
+      <li><a href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}>{{ c.title }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    <header class="project-header">
+      <h1>{{ page.title }}</h1>
+      {%- if page.summary %}<p class="project-header__summary">{{ page.summary }}</p>{% endif %}
+      {%- if page.meta %}
+      <dl class="project-meta">
+        {%- for m in page.meta %}
+        <div><dt>{{ m.label }}</dt><dd>{{ m.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
+      {%- if page.cta %}
+      <p class="cta"><a class="btn" href="{{ page.cta.url }}">{{ page.cta.label }}</a></p>
+      {%- endif %}
+    </header>
+
+    {%- assign intro = content | strip -%}
+    {%- if intro != '' %}
+    <section class="block block--text"><div class="prose">{{ content }}</div></section>
+    {%- endif %}
+
+    {% include blocks.html %}
+
+    {%- if page.gallery_title %}<h2 class="gallery-title">{{ page.gallery_title }}</h2>{% endif %}
+    <div class="photo-grid">
+      {%- if page.photos %}
+        {%- for ph in page.photos %}
+        {%- capture ph_url %}{% include media-url.html src=ph.src dir=photo_folder %}{% endcapture %}
+        <a class="photo" href="{{ ph_url | strip }}"{% if ph.caption %} data-caption="{{ ph.caption | escape }}"{% endif %}>
+          <img src="{{ ph_url | strip }}" alt="{{ ph.alt | default: page.title }}" loading="lazy">
+        </a>
+        {%- endfor %}
+      {%- else %}
+        {%- for f in photo_files %}
+        <a class="photo" href="{{ f.path | relative_url }}">
+          <img src="{{ f.path | relative_url }}" alt="{{ page.title }} photo {{ forloop.index }}" loading="lazy">
+        </a>
+        {%- endfor %}
+      {%- endif %}
+    </div>
+  </div>
+</article>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <div class="lightbox__inner">
+    <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.photo-grid a'));
+  var dlg = document.getElementById('lightbox');
+  if (!links.length || !dlg.showModal) return;   // without JS or dialog support, links just open the image
+  var img = dlg.querySelector('img'), cap = dlg.querySelector('figcaption'), i = 0;
+  function show(n) {
+    i = (n + links.length) % links.length;
+    var thumb = links[i].querySelector('img');
+    img.src = links[i].href; img.alt = thumb.alt;
+    cap.textContent = links[i].getAttribute('data-caption') || '';
+  }
+  links.forEach(function (a, n) {
+    a.addEventListener('click', function (e) { e.preventDefault(); show(n); dlg.showModal(); });
+  });
+  dlg.querySelector('.lb-close').onclick = function () { dlg.close(); };
+  dlg.querySelector('.lb-prev').onclick = function () { show(i - 1); };
+  dlg.querySelector('.lb-next').onclick = function () { show(i + 1); };
+  dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.classList.contains('lightbox__inner')) dlg.close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!dlg.open) return;
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+})();
+</script>
