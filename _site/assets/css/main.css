@@ -134,7 +134,7 @@ h1,h2,h3.accent{color: #FF46A2}
   padding: 0 1.25rem;
 }
 
-.section { padding: 5rem 0; }
+.section { padding: 2rem 0; }
 
 /* Image + text layout */
 .split {
@@ -355,3 +355,22 @@ h1,h2,h3.accent{color: #FF46A2}
 @media (max-width: 560px) {
   .theme-toggle { margin-left: auto; }
 }
+
+
+/* ---------- Project hero image + clickable gallery ---------- */
+.project-hero { margin: 0 0 2rem; }
+.project-hero img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 70vh;
+  object-fit: cover;          /* crops to fit; see hero_position in PROJECT_TEMPLATE.md */
+  object-position: var(--hero-pos, center);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+[data-lightbox] { cursor: zoom-in; }
+.block--gallery a { display: block; }
+.block--gallery img { transition: opacity .15s; }
+.block--gallery a:hover img { opacity: .85; }
+.block--gallery a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
