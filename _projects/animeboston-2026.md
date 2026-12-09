@@ -1,8 +1,8 @@
 ---
-title: Circus Spectacular @ Anime Boston 2026
+title: Anime Boston 2026
 image_dir: ab-2026          # optional: images are looked up in assets/images/projects/my-project/
 date: 2026-05-01               # newest date shows first on the projects page
-thumbnail: EMMD5389.jpg        # grid image AND the image at the top of the page. Optional; the grid
+thumbnail: 0L6A5139.jpg        # grid image AND the image at the top of the page. Optional; the grid
                                # falls back to the first image in blocks
 hero_image: 0L6A5139.jpg      # optional; use a different image at the top of this page only
 hero_position: top             # optional; which part to keep when cropping: top, center, bottom, left, right
@@ -21,20 +21,6 @@ blocks:                        # content, top to bottom. Mix and reorder freely.
     columns: 2                 # optional, 2 = two columns
     body: |
       Markdown text.
-
-  - type: image
-    src: photo.jpg
-    alt: Describe the image
-    caption: Optional
-    width: wide                # wide (default) or narrow
-
-  - type: image-text
-    side: left                 # which side the image is on: left or right
-    src: photo.jpg
-    alt: Describe the image
-    heading: Optional
-    body: |
-      Markdown text next to the image.
 
   - type: gallery
     columns: 3                 # 2, 3, 4...

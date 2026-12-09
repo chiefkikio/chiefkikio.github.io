@@ -2,13 +2,12 @@
 title: Anime Boston 2025
 image_dir: ab-2025          # optional: images are looked up in assets/images/projects/my-project/
 date: 2025-05-01               # newest date shows first on the projects page
-thumbnail: 034A5209-Enhanced-NR.jpg        # grid image AND the image at the top of the page. Optional; the grid
+thumbnail: 3I9A9745.jpg        # grid image AND the image at the top of the page. Optional; the grid
                                # falls back to the first image in blocks
-hero_image: 3I9A9745.jpg      # optional; use a different image at the top of this page only
 hero_position: top             # optional; which part to keep when cropping: top, center, bottom, left, right
 hero_alt: Describe the image   # optional alt text
 hero: true                    # optional; no image at the top of the page
-summary: One line shown under the thumbnail and at the top of the page.
+summary: Changeling Circus
 meta:                          # optional small facts under the title
   - label: Year
     value: "2026"
