@@ -6,7 +6,7 @@ thumbnail: 0L6A5139.jpg        # grid image AND the image at the top of the page
                                # falls back to the first image in blocks
 hero_image: 0L6A5139.jpg      # optional; use a different image at the top of this page only
 hero_position: top             # optional; which part to keep when cropping: top, center, bottom, left, right
-hero_alt: Describe the image   # optional alt text
+hero_alt: "Two performers in fighting stances on stage while the cast watches from both sides"   # optional alt text
 hero: true                    # optional; no image at the top of the page
 summary: Changeling Circus
 meta:                          # optional small facts under the title
@@ -33,21 +33,21 @@ blocks:                        # content, top to bottom. Mix and reorder freely.
     columns: 3                 # 2, 3, 4...
     images:
       - src: natsugray.jpg
-        alt: Describe it
+        alt: "Two performers dressed as Natsu and Gray from Fairy Tail on a pole, one hanging upside down with red and blue fabric"
       - src: raven.jpg
-        alt: Describe it
+        alt: "Performer dressed as Raven in a hooded blue cloak, seated cross-legged with a glowing staff hovering in front"
       - src: ash.jpg
-        alt: totoro2 it
+        alt: "Juggler dressed as Ash Ketchum bouncing white balls under one leg"
       - src: ad1.jpg
-        alt: Describe it
+        alt: "Performer in blue trousers hanging upside down from a hoop on top of a pole"
       - src: mc.jpg
-        alt: Describe it
+        alt: "MC holding a wooden bowl beside a table of containers marked with symbols"
       - src: totoro2.jpg
-        alt: Describe it
+        alt: "Wire walker dressed as Totoro balancing on one foot with an iridescent umbrella"
       - src: drama.jpg
-        alt: Describe it
+        alt: "Black and white photo of one performer lifting another overhead while the cast looks on"
       - src: frog.jpg
-        alt: Describe it
+        alt: "Performer in white fringed trousers balancing upside down on a folding chair, legs split"
   - type: text
     body: |
       Photos by Emma Dumas and Mélis Kooyomjian / Captured Exposure

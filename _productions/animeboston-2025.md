@@ -5,12 +5,12 @@ date: 2025-05-01               # newest date shows first on the projects page
 thumbnail: haku.jpg        # grid image AND the image at the top of the page. Optional; the grid
                              # falls back to the first image in blocks
 hero_position: center             # optional; which part to keep when cropping: top, center, bottom, left, right
-hero_alt: Describe the image   # optional alt text
+hero_alt: Aerialist in a blue and white dragon costume hanging upside down from dark blue silks   # optional alt text
 hero: true                    # optional; no image at the top of the page
 summary: Changeling Circus
 meta:                          # optional small facts under the title
   - label: Year
-    value: "2026"
+    value: "2025"
   - label: Role
     value: Producer, Performer
 
@@ -43,13 +43,13 @@ blocks:                        # content, top to bottom. Mix and reorder freely.
       - src: atla2.jpg
         alt: Handbalancer dressed as Ty Lee doing a split on stacked chairs
       - src: atla.jpg
-        alt: Describe it
+        alt: "Handbalancer dressed as Ty Lee balancing upside down on a stack of tilted chairs"
       - src: spyxfam.jpg
-        alt: Describe it
+        alt: "Aerialist dressed as Yor Forger posing on blue silks"
       - src: fma.jpg
-        alt: Describe it
+        alt: "Performer dressed as Edward Elric in a red coat, kicking while leaning on metal poles"
       - src: howl3.jpg
-        alt: Describe it
+        alt: "Aerialist dressed as Howl in a white shirt, balanced on a hanging rope"
   
       
 
