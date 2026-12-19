@@ -5,7 +5,7 @@ date: 2023-05-24
 thumbnail: maggie.jpg
 hero_image: maggie.jpg      # optional; use a different image at the top of this page only
 hero_position: center             # optional; which part to keep when cropping: top, center, bottom, left, right
-hero_alt: Describe the image   # optional alt text
+hero_alt: "Performer in a red velvet cloak crouching beside a pole, one arm reaching out"   # optional alt text
 hero: true
 summary: Defy Gravity Circus and Pole
 meta:
