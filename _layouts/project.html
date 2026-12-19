@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-{%- assign section = page.collection | default: 'projects' -%}
+{%- assign section = page.collection | default: 'productions' -%}
 {%- assign section_url = '/' | append: section | append: '/' -%}
 {%- for n in site.data.nav -%}{%- if n.url == section_url -%}{%- assign section_title = n.title -%}{%- endif -%}{%- endfor -%}
 {%- include sorted-projects.html collection=section -%}
@@ -20,7 +20,7 @@ layout: default
     {%- endcomment -%}
     {%- assign hero_src = page.hero_image | default: page.thumbnail -%}
     {%- if hero_src and page.hero != false -%}
-    {%- assign hero_root = page.image_root | default: '/assets/images/projects/' -%}
+    {%- assign hero_root = page.image_root | default: '/assets/images/productions/' -%}
     {%- assign hero_dir = hero_root -%}
     {%- if page.image_dir -%}{%- capture hero_dir %}{{ hero_root }}{{ page.image_dir }}/{% endcapture -%}{%- endif %}
     <figure class="project-hero"{% if page.hero_position %} style="--hero-pos: {{ page.hero_position }}"{% endif %}>
@@ -29,8 +29,12 @@ layout: default
     {%- endif %}
 
     <header class="project-header">
-      <h1>{{ page.title }}</h1>
-      {%- if page.summary %}<p class="project-header__summary">{{ page.summary }}</p>{% endif %}
+      <div class="project-header__row">
+        <h1>{{ page.title }}</h1>
+        {%- if page.summary %}
+        <p class="project-header__summary">{{ page.summary }}</p>
+        {%- endif %}
+      </div>
       {%- if page.meta %}
       <dl class="project-meta">
         {%- for m in page.meta %}

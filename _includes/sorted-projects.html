@@ -1,4 +1,4 @@
-{%- comment -%} Param: collection (default "projects"). Sets `project_list`, sorted by date, direction from newest_first in _config.yml. {%- endcomment -%}
-{%- assign sp_name = include.collection | default: 'projects' -%}
+{%- comment -%} Param: collection (default "productions"). Sets `project_list`, sorted by date, direction from newest_first in _config.yml. {%- endcomment -%}
+{%- assign sp_name = include.collection | default: 'productions' -%}
 {%- assign project_list = site[sp_name] | sort: 'date' -%}
 {%- if site.newest_first[sp_name] != false -%}{%- assign project_list = project_list | reverse -%}{%- endif -%}

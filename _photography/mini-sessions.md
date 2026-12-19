@@ -1,4 +1,5 @@
 ---
+published: false   # hidden for now; remove this line to show it again
 title: Mini Sessions
 order: 2
 summary: "Short, themed sessions: book a slot and get a small set of edited photos."

@@ -18,37 +18,27 @@ exclude:
 
 # For each section: true = newest first, false = oldest first
 newest_first:
-  projects: true
-  performance: true
+  productions: true
 
-# Each project is a file in _projects/ and gets its own page at /projects/<filename>/
+# Each project is a file in _productions/ and gets its own page at /productions/<filename>/
 collections:
-  projects:
+  productions:
     output: true
-    permalink: /projects/:name/
+    permalink: /productions/:name/
   photography:
     output: true
     permalink: /photography/:name/
-  performance:
-    output: true
-    permalink: /performance/:name/
 
 defaults:
   - scope:
       path: ""
-      type: projects
+      type: productions
     values:
       layout: project
-      image_root: /assets/images/projects/
+      image_root: /assets/images/productions/
   - scope:
       path: ""
       type: photography
     values:
       layout: photo-category
       image_root: /assets/images/photography/
-  - scope:
-      path: ""
-      type: performance
-    values:
-      layout: project
-      image_root: /assets/images/performance/

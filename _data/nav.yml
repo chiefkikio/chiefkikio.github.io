@@ -1,8 +1,10 @@
-- title: Projects
-  url: /projects/
-- title: Photography
-  url: /photography/
-- title: Performance
-  url: /performance/
+- title: Productions
+  url: /productions/
+# Photography is hidden for now. To bring it back, uncomment these two lines and
+# remove `published: false` from photography.html and the files in _photography/.
+# - title: Photography
+#   url: /photography/
+- title: Circus
+  url: /circus/
 - title: About
   url: /about/

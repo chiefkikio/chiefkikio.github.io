@@ -1,0 +1,59 @@
+---
+title: Anime Boston 2025
+image_dir: ab-2025          # optional: images are looked up in assets/images/productions/my-project/
+date: 2025-05-01               # newest date shows first on the projects page
+thumbnail: haku.jpg        # grid image AND the image at the top of the page. Optional; the grid
+                             # falls back to the first image in blocks
+hero_position: center             # optional; which part to keep when cropping: top, center, bottom, left, right
+hero_alt: Describe the image   # optional alt text
+hero: true                    # optional; no image at the top of the page
+summary: Changeling Circus
+meta:                          # optional small facts under the title
+  - label: Year
+    value: "2026"
+  - label: Role
+    value: Producer, Performer
+
+blocks:                        # content, top to bottom. Mix and reorder freely.
+  - type: text
+    body: |
+      Developed and pitched an original circus variety show to Anime Boston, securing a contract for Changeling Circus to bring live circus performance to the convention. The one-hour show featured anime-inspired aerial and ground acts and filled the ballroom to capacity, welcoming an audience of 1,400 attendees.
+      |||
+      Production Responsibilities
+      - Concept development and pitching
+      - Client communication and contract negotiation 
+      - Cast and crew recruitment, hiring, and contracts
+      - Budget development and management
+      - Rehearsal scheduling and coordination
+      - Production logistics and show coordination
+      
+  - type: gallery
+    layout: square
+    columns: 3                 # 2, 3, 4...
+    images:
+      - src: frieren.jpg
+        alt: Frieren on hoop
+      - src: dungeonmeshi.jpg
+        alt: Partner acrobatic duo cosplaying dungeon meshi
+        position: top
+      - src: fruitsbasket.jpg
+        alt: Fruits basket trapeze
+      - src: mc.jpg
+        alt: MC stands in front of containers with various rune markings
+      - src: atla2.jpg
+        alt: Handbalancer dressed as Ty Lee doing a split on stacked chairs
+      - src: atla.jpg
+        alt: Describe it
+      - src: spyxfam.jpg
+        alt: Describe it
+      - src: fma.jpg
+        alt: Describe it
+      - src: howl3.jpg
+        alt: Describe it
+  
+      
+
+  - type: text
+    body: |
+      Photos by Emma Dumas and Mélis Kooyomjian / Captured Exposure
+---
