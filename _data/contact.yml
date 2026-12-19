@@ -1,0 +1,4 @@
+# "Work with me" button on the About page. It stays hidden until email is filled in.
+# This address will be public on the site.
+email: "lanyacircus@gmail.com"
+subject: Work with me

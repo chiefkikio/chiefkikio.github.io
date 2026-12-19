@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
-# Creates a new project or performance page from a starter template.
-# Usage: bash new-project.sh "Title" [projects|performance]   (default: projects)
+# Creates a new project page from a starter template.
+# Usage: bash new-project.sh "Title"
 set -e
 
 title="$1"
-section="${2:-projects}"
+section="productions"
 if [ -z "$title" ]; then
-  echo 'Usage: bash new-project.sh "Title" [projects|performance]'
-  exit 1
-fi
-if [ ! -d "_$section" ]; then
-  echo "No _$section folder. Section must be one of: projects, performance"
+  echo 'Usage: bash new-project.sh "Title"'
   exit 1
 fi
 
