@@ -38,14 +38,16 @@ blocks:                        # content, top to bottom. Mix and reorder freely.
         alt: "Performer dressed as Raven in a hooded blue cloak, seated cross-legged with a glowing staff hovering in front"
       - src: ash.jpg
         alt: "Juggler dressed as Ash Ketchum bouncing white balls under one leg"
-      - src: ad1.jpg
-        alt: "Performer in blue trousers hanging upside down from a hoop on top of a pole"
-      - src: mc.jpg
-        alt: "MC holding a wooden bowl beside a table of containers marked with symbols"
       - src: totoro2.jpg
         alt: "Wire walker dressed as Totoro balancing on one foot with an iridescent umbrella"
+      - src: natsugray2.jpg
+        alt: "Two performers dressed as Natsu and Gray from Fairy Tail on a pole, one standing ontop of the other with a leg kicked out"
+      - src: mc.jpg
+        alt: "MC holding a wooden bowl beside a table of containers marked with symbols"
       - src: drama.jpg
         alt: "Black and white photo of one performer lifting another overhead while the cast looks on"
+      - src: ad1.jpg
+        alt: "Performer in blue trousers hanging upside down from a hoop on top of a pole"
       - src: frog.jpg
         alt: "Performer in white fringed trousers balancing upside down on a folding chair, legs split"
   - type: text
