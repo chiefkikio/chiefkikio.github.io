@@ -17,7 +17,7 @@ blocks:
   - type: text
     columns: 2
     body: |
-      An original live circus production developed from initial concept through performance. As co-producer, I helped drive the project from inception, taking an active role in its creative direction, production development, and execution. My work spanned directing, artist recruitment, budgeting, venue coordination, and technical production, bringing together the creative and logistical elements needed to realize the show.
+      An original live circus and pole variety show inspired by the worlds of fairytales and storybooks, following a knight on a grand adventure through fantastical lands. As co-producer, I helped drive the production from initial concept through performance, taking an active role in shaping its creative direction and bringing the show to life. My work spanned directing, artist recruitment, budgeting, venue coordination, rehearsal development, and technical production, including lighting design and live video production. I worked across both the creative and logistical sides of the project to bring together its performers, storytelling, and production elements into a cohesive live experience.
       |||
       Production Responsibilities:
       - Original concept development and project inception

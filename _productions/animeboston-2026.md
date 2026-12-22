@@ -18,7 +18,7 @@ meta:                          # optional small facts under the title
 blocks:                        # content, top to bottom. Mix and reorder freely.
   - type: text
     body: |
-      Following the success of the inaugural production, Changeling Circus was contracted by Anime Boston for a second year to produce a one-hour circus variety show. Building on the previous year's production, the show expanded its narrative and continued the story through a new lineup of anime-inspired ground-based circus performances. The production was adapted to meet the venue's configuration and technical requirements and filled the ballroom to capacity, welcoming over 700 attendees.
+      Changeling Circus returned to Anime Boston for a second year with an expanded production, continuing the previous year's story as the MC attempts to discover his hidden superpower after being isekai'd into a fantastical new world. The one-hour show wove anime-inspired circus acts, drawing from series ranging from The Apothecary Diaries to Pokémon, into an overarching story of adventure and discovery. Adapted for a new venue configuration, the production featured an entirely ground-based lineup and welcomed over 700 attendees.
       |||
       Production Responsibilities
         - Creative development and show planning
