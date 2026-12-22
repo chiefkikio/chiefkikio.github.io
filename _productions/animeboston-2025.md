@@ -17,7 +17,7 @@ meta:                          # optional small facts under the title
 blocks:                        # content, top to bottom. Mix and reorder freely.
   - type: text
     body: |
-      Developed and pitched an original circus variety show to Anime Boston, securing a contract for Changeling Circus to bring live circus performance to the convention. The one-hour show featured anime-inspired aerial and ground acts and filled the ballroom to capacity, welcoming an audience of 1,400 attendees.
+      Developed and pitched an original circus variety show to Anime Boston, securing a production contract for Changeling Circus to bring live circus performance to the convention for the first time. The debut one-hour production combined anime-inspired aerial and ground acts, bringing fan-favorite characters to life through circus performance, including Edward Elric from Fullmetal Alchemist on Cyr wheel and Howl from Howl's Moving Castle on aerial rope. The show filled the ballroom to capacity, welcoming approximately 1,400 attendees.
       |||
       Production Responsibilities
       - Concept development and pitching
