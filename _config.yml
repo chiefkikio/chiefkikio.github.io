@@ -2,7 +2,7 @@ title: Lanya Butler
 description: Portfolio of Lanya Butler
 # For GitHub Pages project sites, set baseurl to "/repo-name". Otherwise leave blank.
 baseurl: ""
-url: ""
+url: "https://lanyabutler.com"
 
 # Shown in the top bar (left side). Defaults to title if blank.
 nav_name:
