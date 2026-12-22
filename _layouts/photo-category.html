@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{%- include photo-files.html category=page -%}
+{%- assign categories = site.photography | sort: 'order' -%}
+
+<article class="section project">
+  <div class="container">
+    <a class="back-link" href="{{ '/photography/' | relative_url }}">&larr; Photography</a>
+
+    {%- if categories.size > 1 %}
+    <ul class="subnav" aria-label="Photography categories">
+      {%- for c in categories %}
+      <li><a href="{{ c.url | relative_url }}"{% if c.url == page.url %} aria-current="page"{% endif %}>{{ c.title }}</a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    <header class="project-header">
+      <h1>{{ page.title }}</h1>
+      {%- if page.summary %}<p class="project-header__summary">{{ page.summary }}</p>{% endif %}
+      {%- if page.meta %}
+      <dl class="project-meta">
+        {%- for m in page.meta %}
+        <div><dt>{{ m.label }}</dt><dd>{{ m.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
+      {%- if page.cta %}
+      <p class="cta"><a class="btn" href="{{ page.cta.url }}">{{ page.cta.label }}</a></p>
+      {%- endif %}
+    </header>
+
+    {%- assign intro = content | strip -%}
+    {%- if intro != '' %}
+    <section class="block block--text"><div class="prose">{{ content }}</div></section>
+    {%- endif %}
+
+    {% include blocks.html %}
+
+    {%- if page.gallery_title %}<h2 class="gallery-title">{{ page.gallery_title }}</h2>{% endif %}
+    <div class="photo-grid">
+      {%- if page.photos %}
+        {%- for ph in page.photos %}
+        {%- capture ph_url %}{% include media-url.html src=ph.src dir=photo_folder %}{% endcapture %}
+        <a class="photo" data-lightbox href="{{ ph_url | strip }}"{% if ph.caption %} data-caption="{{ ph.caption | escape }}"{% endif %}>
+          <img src="{{ ph_url | strip }}" alt="{{ ph.alt | default: page.title }}" loading="lazy">
+        </a>
+        {%- endfor %}
+      {%- else %}
+        {%- for f in photo_files %}
+        <a class="photo" data-lightbox href="{{ f.path | relative_url }}">
+          <img src="{{ f.path | relative_url }}" alt="{{ page.title }} photo {{ forloop.index }}" loading="lazy">
+        </a>
+        {%- endfor %}
+      {%- endif %}
+    </div>
+  </div>
+</article>
+
+{% include lightbox.html %}

@@ -1,0 +1,85 @@
+---
+layout: default
+---
+{%- assign section = page.collection | default: 'productions' -%}
+{%- assign section_url = '/' | append: section | append: '/' -%}
+{%- for n in site.data.nav -%}{%- if n.url == section_url -%}{%- assign section_title = n.title -%}{%- endif -%}{%- endfor -%}
+{%- include sorted-projects.html collection=section -%}
+{%- if site.newest_first[section] == false -%}{%- assign prev_label = 'Older' -%}{%- assign next_label = 'Newer' -%}{%- else -%}{%- assign prev_label = 'Newer' -%}{%- assign next_label = 'Older' -%}{%- endif -%}
+{%- for p in project_list -%}{%- if p.url == page.url -%}{%- assign i = forloop.index0 -%}{%- endif -%}{%- endfor -%}
+{%- assign last_i = project_list.size | minus: 1 -%}
+{%- if i == 0 -%}{%- assign prev = project_list[last_i] -%}{%- else -%}{%- assign pi = i | minus: 1 -%}{%- assign prev = project_list[pi] -%}{%- endif -%}
+{%- if i == last_i -%}{%- assign next = project_list[0] -%}{%- else -%}{%- assign ni = i | plus: 1 -%}{%- assign next = project_list[ni] -%}{%- endif -%}
+
+<article class="section project">
+  <div class="container">
+    <a class="back-link" href="{{ section_url | relative_url }}">&larr; {{ section_title | default: 'Back' }}</a>
+
+    {%- comment -%}
+      Top-of-page image: hero_image if set, otherwise the thumbnail. `hero: false` turns it off.
+    {%- endcomment -%}
+    {%- assign hero_src = page.hero_image | default: page.thumbnail -%}
+    {%- if hero_src and page.hero != false -%}
+    {%- assign hero_root = page.image_root | default: '/assets/images/productions/' -%}
+    {%- assign hero_dir = hero_root -%}
+    {%- if page.image_dir -%}{%- capture hero_dir %}{{ hero_root }}{{ page.image_dir }}/{% endcapture -%}{%- endif %}
+    <figure class="project-hero"{% if page.hero_position %} style="--hero-pos: {{ page.hero_position }}"{% endif %}>
+      {% include project-img.html src=hero_src alt=page.hero_alt dir=hero_dir %}
+    </figure>
+    {%- endif %}
+
+    <header class="project-header">
+      <div class="project-header__row">
+        <h1>{{ page.title }}</h1>
+        {%- if page.summary %}
+        <p class="project-header__summary">{{ page.summary }}</p>
+        {%- endif %}
+      </div>
+      {%- if page.meta %}
+      <dl class="project-meta">
+        {%- for m in page.meta %}
+        <div><dt>{{ m.label }}</dt><dd>{{ m.value }}</dd></div>
+        {%- endfor %}
+      </dl>
+      {%- endif %}
+      {%- if page.cta %}
+      <p class="cta"><a class="btn" href="{{ page.cta.url }}">{{ page.cta.label }}</a></p>
+      {%- endif %}
+    </header>
+
+    {%- assign intro = content | strip -%}
+    {%- if intro != '' %}
+    <section class="block block--text"><div class="prose">{{ content }}</div></section>
+    {%- endif %}
+
+    {% include blocks.html %}
+
+    {%- if project_list.size > 1 %}
+    <nav class="project-pager" aria-label="Other items in this section">
+      <a class="project-pager__link" rel="prev" href="{{ prev.url | relative_url }}">
+        {% include project-thumb.html project=prev alt="" %}
+        <span><small>{{ prev_label }}</small><strong>{{ prev.title }}</strong></span>
+      </a>
+      <a class="project-pager__link project-pager__link--next" rel="next" href="{{ next.url | relative_url }}">
+        <span><small>{{ next_label }}</small><strong>{{ next.title }}</strong></span>
+        {% include project-thumb.html project=next alt="" %}
+      </a>
+    </nav>
+    {%- endif %}
+  </div>
+</article>
+
+<script>
+  // Left/right arrow keys move between items
+  document.addEventListener('keydown', function (e) {
+    if (document.querySelector('dialog[open]')) return;   // photo viewer is open: arrows belong to it
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var tag = e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'VIDEO') return;
+    var sel = e.key === 'ArrowLeft' ? 'a[rel=prev]' : e.key === 'ArrowRight' ? 'a[rel=next]' : null;
+    var a = sel && document.querySelector(sel);
+    if (a) window.location.href = a.href;
+  });
+</script>
+
+{% include lightbox.html %}

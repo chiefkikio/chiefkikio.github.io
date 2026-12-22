@@ -1,0 +1,10 @@
+/* Your own CSS goes here. This file loads after main.css, so anything you
+   write here overrides it, and updates to main.css won't touch this file.
+
+   Example: change colors for both modes
+   :root { --accent: #d62839; }
+   :root[data-theme="dark"] { --accent: #ff4458; }
+
+   Example: change heading size
+   h1 { font-size: 2rem; }
+*/

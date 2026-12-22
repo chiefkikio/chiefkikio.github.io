@@ -1,0 +1,44 @@
+title: Lanya Butler
+description: Portfolio of Lanya Butler
+# For GitHub Pages project sites, set baseurl to "/repo-name". Otherwise leave blank.
+baseurl: ""
+url: ""
+
+# Shown in the top bar (left side). Defaults to title if blank.
+nav_name:
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - PROJECT_TEMPLATE.md
+  - PHOTO_CATEGORY_TEMPLATE.md
+  - new-project.sh
+  - new-category.sh
+
+# For each section: true = newest first, false = oldest first
+newest_first:
+  productions: true
+
+# Each project is a file in _productions/ and gets its own page at /productions/<filename>/
+collections:
+  productions:
+    output: true
+    permalink: /productions/:name/
+  photography:
+    output: true
+    permalink: /photography/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: productions
+    values:
+      layout: project
+      image_root: /assets/images/productions/
+  - scope:
+      path: ""
+      type: photography
+    values:
+      layout: photo-category
+      image_root: /assets/images/photography/

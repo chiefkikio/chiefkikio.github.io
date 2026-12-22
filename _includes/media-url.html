@@ -1,0 +1,10 @@
+{%- comment -%}
+  Outputs a URL for an image/video. Params: src, dir.
+  - "photo.jpg"        -> dir + photo.jpg
+  - "/assets/x.jpg"    -> site-relative path
+  - "https://..."      -> used as-is
+{%- endcomment -%}
+{%- assign first_char = include.src | slice: 0 -%}
+{%- if include.src contains '://' -%}{{ include.src }}
+{%- elsif first_char == '/' -%}{{ include.src | relative_url }}
+{%- else -%}{{ include.dir | append: include.src | relative_url }}{%- endif -%}

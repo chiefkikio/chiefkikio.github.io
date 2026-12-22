@@ -1,0 +1,10 @@
+{%- comment -%}
+  Param: category. Sets `photo_files` = every image in assets/images/photography/<folder>/, sorted by filename.
+  Folder = image_dir if set, otherwise the file's own name (portfolio.md -> portfolio/).
+{%- endcomment -%}
+{%- assign pf_cat = include.category -%}
+{%- assign pf_root = pf_cat.image_root | default: '/assets/images/photography/' -%}
+{%- assign pf_name = pf_cat.image_dir | default: pf_cat.slug -%}
+{%- assign photo_folder = pf_root | append: pf_name | append: '/' -%}
+{%- assign allowed_exts = '.jpg,.jpeg,.png,.webp,.gif,.svg,.JPG,.JPEG,.PNG,.WEBP' -%}
+{%- assign photo_files = site.static_files | where_exp: 'f', 'f.path contains photo_folder' | where_exp: 'f', 'f.extname != ""' | where_exp: 'f', 'allowed_exts contains f.extname' | sort: 'name' -%}
